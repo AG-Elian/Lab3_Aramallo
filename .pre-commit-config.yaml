@@ -1,0 +1,15 @@
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0  # Versión de los hooks
+    hooks:
+    -   id: trailing-whitespace      # Elimina espacios en blanco al final de las líneas
+    -   id: end-of-file-fixer        # Asegura que todos los archivos terminen con una línea vacía
+    -   id: check-added-large-files  # Evita subir archivos gigantes
+    -   id: mixed-line-ending        # Estandariza los saltos de línea
+
+# --- Nuevo hook para formatear C ---
+-   repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v17.0.6  # Versión de clang-format
+    hooks:
+    -   id: clang-format
+        types_or: [c, c++]
